@@ -161,6 +161,43 @@ idf.py -p PORT flash monitor
 
 ### 代理配置（国内用户）
 
+- 飞书使用
+
+  参考飞书官网教程[OpenClaw飞书官方插件上线｜一文讲清功能、安装更新教程与常见问题！ - 飞书官网](https://www.feishu.cn/content/article/7613711414611463386)
+
+  ```
+  #ifndef MIMI_SECRET_FEISHU_APP_ID
+  #define MIMI_SECRET_FEISHU_APP_ID   "APP ID"
+  #endif
+  #ifndef MIMI_SECRET_FEISHU_APP_SECRET
+  #define MIMI_SECRET_FEISHU_APP_SECRET "App Secret"
+  #endif
+  ```
+
+- 新增deepseek使用
+
+  ```
+  #define MIMI_LLM_DEFAULT_MODEL       "deepseek-chat"
+  #define MIMI_LLM_PROVIDER_DEFAULT    "openai"
+  ...
+  #define MIMI_OPENAI_API_URL          "https://api.deepseek.com/chat/completions"
+  #define MIMI_OPENAI_API_HOST         "api.deepseek.com"
+  #define MIMI_OPENAI_API_PATH         "/chat/completions"
+  ```
+
+- 时间修改
+
+  ```
+  #define MIMI_TIMEZONE                "CST-8"	// 东八区
+  
+  #define MIMI_TIME_SERVER_HOST        "www.baidu.com"
+  #define MIMI_TIME_SERVER_URL         "https://" MIMI_TIME_SERVER_HOST "/"
+  ```
+
+  
+
+
+
 在国内需要代理才能访问 Telegram 和 Anthropic API。MimiClaw 内置 HTTP CONNECT 隧道支持。
 
 **前提**：局域网内有一个支持 HTTP CONNECT 的代理（Clash Verge、V2Ray 等），并开启了「允许局域网连接」。
